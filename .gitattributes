@@ -1,0 +1,9 @@
+# Keep git's line-ending conversion away from bytes that are not text.
+# core.autocrlf=true rewrites LF to CRLF on checkout for anything git guesses is
+# text, which silently corrupts binary artifacts. Pin them explicitly.
+* text=auto
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
