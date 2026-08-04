@@ -42,8 +42,11 @@ runproof is the smallest thing that fixes that: the job writes a heartbeat on
 ## Quickstart
 
 ```bash
-pip install --no-deps runproof     # or just vendor the two files; it is stdlib-only
+git clone https://github.com/Lancimoun/runproof   # or vendor the two files
 ```
+
+There is no PyPI package, deliberately: runproof is two stdlib-only files, and
+vendoring them is less machinery than depending on them.
 
 **In the job** — write a heartbeat on every path, including the ones that did no work:
 
@@ -154,6 +157,34 @@ The tool is small because each rule in it was paid for once already.
 
 ---
 
+## The four verdicts, executed
+
+The checked-in example walks every state against a real heartbeat file. CI runs it
+on every push and a test compares this block against its actual output, so these
+are not claims about behaviour — they are that behaviour, printed.
+
+```bash
+python -m examples.silent_job
+```
+
+```text
+just ran   : OK
+3h late    : OK
+12.4h late : STALE  healthy=False
+never ran  : NEVER_RAN  healthy=False
+ran+failed : FAILING
+```
+
+Two distinctions do the work. **`STALE` is not `FAILING`** — a job that ran and
+reported an error is a different fact from one that quietly stopped, and collapsing
+them loses the expensive case. And **`NEVER_RAN` is not an error either**: an absent
+heartbeat means nothing ran, which is precisely what error-based alerting cannot
+see, because nothing failed.
+
+Note that `3h late` still reads `OK`. The threshold comes from the cadence you
+declare, not a fixed timeout — a two-hour job and a weekly job are not judged the
+same way.
+
 ## Install & run
 
 Nothing to install. Standard library only — `json`, `os`, `time`.
@@ -161,7 +192,7 @@ Nothing to install. Standard library only — `json`, `os`, `time`.
 ```bash
 git clone https://github.com/Lancimoun/runproof
 cd runproof
-python -m unittest discover tests    # 21 tests, no installs
+python -m unittest discover tests    # 26 tests, no installs
 ```
 
 The CI badge above runs that exact command on Python 3.9–3.13. Because runproof
