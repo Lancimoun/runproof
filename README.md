@@ -199,6 +199,11 @@ The CI badge above runs that exact command on Python 3.9–3.13. Because runproo
 has zero dependencies, a green run with **no `pip install` step** is itself the
 proof of the zero-dependency claim.
 
+
+## Further reading
+
+[**Your AI agent's tests are lying to you**](https://lancimoun.github.io/writing/fake-tests.html) — runproof answers "did the job actually run?". This answers the harder version: "did the check actually check?" — including a rule that had never matched anything, ever, while reporting success.
+
 ---
 
 <p align="center"><sub>MIT · Built by <a href="https://github.com/Lancimoun">Architect L.</a> with Claude Code</sub></p>
